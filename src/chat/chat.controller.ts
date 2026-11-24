@@ -42,8 +42,6 @@ const allowedAttachmentTypes = new Set([
   'application/vnd.openxmlformats-officedocument.presentationml.presentation',
 ]);
 
-@ApiTags('chats')
-@ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
 @Controller('chats')
 export class ChatController {
@@ -100,19 +98,6 @@ export class ChatController {
   }
 
   @Post(':chatId/messages')
-  @ApiConsumes('multipart/form-data')
-  @ApiBody({
-    schema: {
-      type: 'object',
-      properties: {
-        content: { type: 'string', maxLength: 5000 },
-        attachments: {
-          type: 'array',
-          items: { type: 'string', format: 'binary' },
-        },
-      },
-    },
-  })
   @UseInterceptors(
     FileFieldsInterceptor([{ name: 'attachments', maxCount: 5 }], {
       limits: { fileSize: 5 * 1024 * 1024, files: 5 },
